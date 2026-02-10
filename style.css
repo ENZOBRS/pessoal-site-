@@ -1,4 +1,3 @@
-/* Reset básico */
 * {
     margin: 0;
     padding: 0;
@@ -6,65 +5,84 @@
 }
 
 body {
-    background-color: #0d1117; /* Fundo escuro estilo GitHub */
-    color: #c9d1d9;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
+    font-family: 'Playfair Display', serif; /* Uma fonte elegante similar à da imagem */
+    background-color: #f4f4f4;
+    color: #1a1a1a;
 }
 
-header {
-    background-color: #161b22;
-    padding: 3rem 1rem;
-    text-align: center;
-    border-bottom: 2px solid #30363d;
-}
-
-header h1 {
-    color: #58a6ff; /* Azul destaque */
-    margin-bottom: 0.5rem;
-}
-
-.container {
-    max-width: 800px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-}
-
-.card {
-    background-color: #161b22;
-    border: 1px solid #30363d;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
-    transition: transform 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-5px); /* Efeito flutuante ao passar o mouse */
-    border-color: #58a6ff;
-}
-
-h2 {
-    color: #f0f6fc;
-    margin-bottom: 1rem;
-}
-
-ul {
+/* Navegação */
+nav ul {
+    display: flex;
+    justify-content: center;
     list-style: none;
+    padding: 2rem;
 }
 
-.links a {
-    display: inline-block;
-    background-color: #238636; /* Verde de sucesso */
-    color: white;
-    padding: 10px 20px;
+nav ul li a {
     text-decoration: none;
-    border-radius: 6px;
-    font-weight: bold;
+    color: #333;
+    margin: 0 15px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-/* Responsividade: Ajustes para celular */
+/* Seção Principal com Imagem */
+.hero-section {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    /* Configuração da Imagem de Fundo */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+                      url('d:\art-institute-of-chicago-ygxDHwEn5X0-unsplash.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efeito de profundidade ao rolar */
+}
+
+.hero-content {
+    max-width: 600px;
+    padding: 20px;
+}
+
+.sub-title {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 4rem;
+    margin: 1rem 0;
+    font-weight: 400;
+}
+
+.description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 2rem;
+}
+
+.btn-main {
+    text-decoration: none;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    padding: 12px 30px;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+/* Responsividade para Celular */
 @media (max-width: 600px) {
-    header h1 { font-size: 1.5rem; }
-    .container { margin: 1rem auto; }
+    h1 { font-size: 2.5rem; }
+    nav ul { flex-wrap: wrap; }
 }
