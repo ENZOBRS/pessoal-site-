@@ -1,3 +1,4 @@
+/* 1. Reset e Fontes */
 * {
     margin: 0;
     padding: 0;
@@ -5,84 +6,106 @@
 }
 
 body {
-    font-family: 'Playfair Display', serif; /* Uma fonte elegante similar à da imagem */
-    background-color: #f4f4f4;
-    color: #1a1a1a;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #0d1117; /* Fundo escuro padrão GitHub */
+    color: #c9d1d9; /* Texto cinza claro para não cansar a vista */
 }
 
-/* Navegação */
+/* 2. Navegação (Menu) */
+nav {
+    background-color: rgba(22, 27, 34, 0.95);
+    padding: 1.5rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #30363d;
+}
+
 nav ul {
     display: flex;
     justify-content: center;
     list-style: none;
-    padding: 2rem;
+    gap: 30px;
 }
 
 nav ul li a {
     text-decoration: none;
-    color: #333;
-    margin: 0 15px;
+    color: #ffffff; /* Azul elegante para os links */
     font-size: 0.9rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
 }
 
-/* Seção Principal com Imagem */
+nav ul li a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(88, 166, 255, 0.5);
+}
+
+/* 3. Seção Principal (Hero) */
 .hero-section {
-    height: 80vh;
+    height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     
-    /* Configuração da Imagem de Fundo */
-    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
-                      url('d:\art-institute-of-chicago-ygxDHwEn5X0-unsplash.jpg'); 
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed; /* Efeito de profundidade ao rolar */
+    /* Wallpaper com Overlay Escuro */
+    /* O linear-gradient aqui cria uma "película" escura sobre a sua foto */
+    background: linear-gradient(rgba(13, 17, 23, 0.8), rgba(13, 17, 23, 0.8)), 
+                url('fundo.jpg.jpg') no-repeat center center/cover;
+    background-attachment: fixed; /* Efeito de profundidade */
 }
 
 .hero-content {
-    max-width: 600px;
+    max-width: 800px;
     padding: 20px;
 }
 
 .sub-title {
-    font-size: 0.8rem;
-    letter-spacing: 3px;
-    color: #666;
+    color: #8b949e;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
     text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
 }
 
 h1 {
-    font-size: 4rem;
-    margin: 1rem 0;
-    font-weight: 400;
+    font-size: 4.5rem;
+    color: #f0f6fc;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
 }
 
 .description {
     font-size: 1.2rem;
+    color: #8b949e;
+    margin-bottom: 2.5rem;
     line-height: 1.6;
-    color: #444;
-    margin-bottom: 2rem;
 }
 
+/* 4. Botão Principal */
 .btn-main {
     text-decoration: none;
-    color: #1a1a1a;
-    border: 1px solid #1a1a1a;
-    padding: 12px 30px;
+    color: #ffffff;
+    background-color: #238636; /* Verde "Commit" do GitHub */
+    padding: 15px 40px;
+    border-radius: 6px;
+    font-weight: bold;
     transition: 0.3s;
+    border: 1px solid rgba(240, 246, 252, 0.1);
 }
 
 .btn-main:hover {
-    background-color: #1a1a1a;
-    color: #fff;
+    background-color: #2ea043;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
 }
 
-/* Responsividade para Celular */
+/* 5. Ajuste para Celular (iPhone 15) */
 @media (max-width: 600px) {
     h1 { font-size: 2.5rem; }
-    nav ul { flex-wrap: wrap; }
+    .hero-section { background-attachment: scroll; } /* Melhor performance no mobile */
 }
